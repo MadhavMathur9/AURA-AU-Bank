@@ -1,0 +1,94 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Length 1389 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 72 780 Tm (AU DEMO BANK SCHEDULE OF CHARGES) Tj
+1 0 0 1 72 762 Tm (SYNTHETIC SAMPLE DATA - not real AU Small Finance Bank information) Tj
+1 0 0 1 72 744 Tm (Effective date: 01-04-2025) Tj
+1 0 0 1 72 720 Tm (This schedule applies to AU Royale and AU Smart savings accounts of the demo bank.) Tj
+1 0 0 1 72 696 Tm (ACCOUNT MAINTENANCE) Tj
+1 0 0 1 72 676 Tm (Particulars) Tj
+1 0 0 1 300 676 Tm (AU Royale) Tj
+1 0 0 1 430 676 Tm (AU Smart) Tj
+1 0 0 1 72 660 Tm (Minimum AMB) Tj
+1 0 0 1 300 660 Tm (Rs. 1,00,000) Tj
+1 0 0 1 430 660 Tm (Rs. 10,000) Tj
+1 0 0 1 72 644 Tm (AMB non-maintenance charge) Tj
+1 0 0 1 300 644 Tm (Rs. 500 per month) Tj
+1 0 0 1 430 644 Tm (Rs. 250 per month) Tj
+1 0 0 1 72 628 Tm (Cheque leaf beyond free limit) Tj
+1 0 0 1 300 628 Tm (Rs. 4 per leaf) Tj
+1 0 0 1 430 628 Tm (Rs. 4 per leaf) Tj
+1 0 0 1 72 612 Tm (Debit card annual fee) Tj
+1 0 0 1 300 612 Tm (Rs. 299) Tj
+1 0 0 1 430 612 Tm (Rs. 199) Tj
+1 0 0 1 72 594 Tm (* All charges are exclusive of GST. T&C apply.) Tj
+1 0 0 1 72 570 Tm (CASH TRANSACTIONS) Tj
+1 0 0 1 72 550 Tm (Particulars) Tj
+1 0 0 1 300 550 Tm (AU Royale) Tj
+1 0 0 1 430 550 Tm (AU Smart) Tj
+1 0 0 1 72 534 Tm (Free cash deposits per month) Tj
+1 0 0 1 300 534 Tm (10) Tj
+1 0 0 1 430 534 Tm (5) Tj
+1 0 0 1 72 518 Tm (Charge beyond free limit) Tj
+1 0 0 1 300 518 Tm (Rs. 150 per txn) Tj
+1 0 0 1 430 518 Tm (Rs. 150 per txn) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 571 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 72 780 Tm (DEBIT CARD AND OTHER CHARGES) Tj
+1 0 0 1 72 760 Tm (Particulars) Tj
+1 0 0 1 300 760 Tm (Charge) Tj
+1 0 0 1 72 744 Tm (Duplicate debit card) Tj
+1 0 0 1 300 744 Tm (Rs. 200) Tj
+1 0 0 1 72 728 Tm (Duplicate statement) Tj
+1 0 0 1 300 728 Tm (Rs. 100) Tj
+1 0 0 1 72 712 Tm (Account closure within 6 months) Tj
+1 0 0 1 300 712 Tm (Rs. 500) Tj
+1 0 0 1 72 688 Tm (Charges are reviewed periodically. Please refer to the latest schedule on the website.) Tj
+1 0 0 1 72 664 Tm (SYNTHETIC SAMPLE DATA - not real AU Small Finance Bank information) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+8 0 obj
+<< /Title (AU Demo Bank Schedule of Charges - Savings Accounts) /Producer (demo_site/make_pdf.py) /CreationDate (D:20250401000000Z) /ModDate (D:20250401000000Z) >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000001553 00000 n 
+0000001679 00000 n 
+0000002301 00000 n 
+0000002427 00000 n 
+0000002490 00000 n 
+0000002539 00000 n 
+trailer
+<< /Size 9 /Root 7 0 R /Info 8 0 R >>
+startxref
+2718
+%%EOF

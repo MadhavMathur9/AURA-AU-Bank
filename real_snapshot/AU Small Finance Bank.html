@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+ 
+
+
+ 
+ 
+
+
+
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta http-equiv="CACHE-CONTROL" content="no-cache">
+    <title>AU Small Finance Bank </title>
+	  <link rel="shortcut icon" href="../../../pgmerc/ausfcard/resources/images/ausfcard.png" type="image/x-icon" />
+    <link type="text/css" rel="stylesheet" href="../../../pgmerc/ausfcard/resources/style/bootstrap.min.css" />
+    <link type="text/css" rel="stylesheet" href="../../../pgmerc/ausfcard/resources/style/datetpicker.css" />
+    <link type="text/css" rel="stylesheet" href="../../../pgmerc/ausfcard/resources/style/layout.css?ver=1.0.0.2" />
+    <link type="text/css" rel="stylesheet" href="../../../pgmerc/ausfcard/resources/style/responsive.css" />
+    <!--<script src="../../../pgmerc/ausfcard/resources/scripts/lib/modernizr.custom.js"></script>-->
+    
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="../../../pgmerc/ausfcard/resources/scripts/lib/html5shiv.js"></script>
+      <script src="../../../pgmerc/ausfcard/resources/scripts/lib/respond.min.js"></script>
+    <![endif]-->
+<script>
+function validatedDisabledBank() {
+	
+	if(document.form1.bank_id.value=="CTR"){ document.form1.bank_id.value="0";  alert("BOI Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ADC"){ document.form1.bank_id.value="0";  alert("Andhra Bank Corporate is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ZEM"){ document.form1.bank_id.value="0";  alert("Zest Money is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="OLA"){ document.form1.bank_id.value="0";  alert("OLAMoney is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="IDD"){ document.form1.bank_id.value="0";  alert("Indusind bank debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="AM4"){ document.form1.bank_id.value="0";  alert("American Express is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="LVR"){ document.form1.bank_id.value="0";  alert("Lakshmi Vilas Bank Retail is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="BFL"){ document.form1.bank_id.value="0";  alert("Bajaj FINSERV No Cost EMI is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="FRW"){ document.form1.bank_id.value="0";  alert("Freecharge wallet is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="AM7"){ document.form1.bank_id.value="0";  alert("American Express is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="AM8"){ document.form1.bank_id.value="0";  alert("Amercian Express is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SHD"){ document.form1.bank_id.value="0";  alert("Shivalik bank debit card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="VJB"){ document.form1.bank_id.value="0";  alert("Vijaya Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="OXY"){ document.form1.bank_id.value="0";  alert("Oxicash is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="DC2"){ document.form1.bank_id.value="0";  alert("DCB Corporate Netbanking is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="IDM"){ document.form1.bank_id.value="0";  alert("Idea Money is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="RJM"){ document.form1.bank_id.value="0";  alert("Reliance Jio is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="UDC"){ document.form1.bank_id.value="0";  alert("UBI Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="EQB"){ document.form1.bank_id.value="0";  alert("Equitas Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="JSB"){ document.form1.bank_id.value="0";  alert("Janata Sahakari Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SM3"){ document.form1.bank_id.value="0";  alert("SBI Debit card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="PNW"){ document.form1.bank_id.value="0";  alert("Punjab National Bank Wallet is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SM2"){ document.form1.bank_id.value="0";  alert("SBI Debit card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="AEC"){ document.form1.bank_id.value="0";  alert("Amex EzeClick is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SYD"){ document.form1.bank_id.value="0";  alert("Syndicate Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="CR2"){ document.form1.bank_id.value="0";  alert("Corporation Bank Corporate is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="RSD"){ document.form1.bank_id.value="0";  alert("Rajasthan State Cooperative Bank Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="CMP"){ document.form1.bank_id.value="0";  alert("Credit/Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="PKD"){ document.form1.bank_id.value="0";  alert("Pragathikrishna Bank Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="HCC"){ document.form1.bank_id.value="0";  alert("Credit/Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="KED"){ document.form1.bank_id.value="0";  alert("Kotak bank EMI is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ZOB"){ document.form1.bank_id.value="0";  alert("The Zoroastrian Co-operative Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="PT2"){ document.form1.bank_id.value="0";  alert("PayTM is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="CIT"){ document.form1.bank_id.value="0";  alert("Credit/Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SUT"){ document.form1.bank_id.value="0";  alert("Sutex Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="PCH"){ document.form1.bank_id.value="0";  alert("PayCash is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SMP"){ document.form1.bank_id.value="0";  alert("Credit/Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="CND"){ document.form1.bank_id.value="0";  alert("Canara bank debit card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="INB"){ document.form1.bank_id.value="0";  alert("Indian Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="HD9"){ document.form1.bank_id.value="0";  alert("HDFC UPI SI is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="KVG"){ document.form1.bank_id.value="0";  alert("Karnataka Vikas Gramin Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="JPB"){ document.form1.bank_id.value="0";  alert("Jio Payments Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="CRP"){ document.form1.bank_id.value="0";  alert("Corporation Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SRB"){ document.form1.bank_id.value="0";  alert("Suryoday Small Finance Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="FDE"){ document.form1.bank_id.value="0";  alert("Federal bank EMI is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="MRP"){ document.form1.bank_id.value="0";  alert("mRUPEE is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="BI1"){ document.form1.bank_id.value="0";  alert("BOI Direct Debit is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="PPL"){ document.form1.bank_id.value="0";  alert("Paypal is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="RTN"){ document.form1.bank_id.value="0";  alert("Ratnakar Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="PDC"){ document.form1.bank_id.value="0";  alert("PNB Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ABP"){ document.form1.bank_id.value="0";  alert("Aditya Birla Payment Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="VHC"){ document.form1.bank_id.value="0";  alert("Credit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="OBC"){ document.form1.bank_id.value="0";  alert("ORIENTAL BANK OF COMMERCE is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="UNI"){ document.form1.bank_id.value="0";  alert("United Bank of India is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SNP"){ document.form1.bank_id.value="0";  alert("Snapmint is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SBD"){ document.form1.bank_id.value="0";  alert("SBI Debit card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ABW"){ document.form1.bank_id.value="0";  alert("Aditya Birla Payment Wallet is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="BMB"){ document.form1.bank_id.value="0";  alert("Bhartiya Mahila Bank Debit is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="GSB"){ document.form1.bank_id.value="0";  alert("Gujarat State Cooperative Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SBH"){ document.form1.bank_id.value="0";  alert("State Bank of Hyderabad is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ESF"){ document.form1.bank_id.value="0";  alert("ESAF Small Finance Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SBJ"){ document.form1.bank_id.value="0";  alert("State Bank of Bikaner and Jaipur is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SBM"){ document.form1.bank_id.value="0";  alert("State Bank of Mysore is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="IOD"){ document.form1.bank_id.value="0";  alert("IOB Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="IC8"){ document.form1.bank_id.value="0";  alert("Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ESL"){ document.form1.bank_id.value="0";  alert("Early Salary is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SBP"){ document.form1.bank_id.value="0";  alert("State Bank of Patiala is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="BMN"){ document.form1.bank_id.value="0";  alert("Bhartiya Mahila Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SBT"){ document.form1.bank_id.value="0";  alert("State Bank of Travancore is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="PZ1"){ document.form1.bank_id.value="0";  alert("PayZapp is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="PMC"){ document.form1.bank_id.value="0";  alert("Punjab & Maharashtra Co-operative Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ICC"){ document.form1.bank_id.value="0";  alert("ICash Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="KGD"){ document.form1.bank_id.value="0";  alert("Kerala Gramin Bank Debit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SBW"){ document.form1.bank_id.value="0";  alert("SBI Buddy is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="MOM"){ document.form1.bank_id.value="0";  alert("Money On Mobile is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ICD"){ document.form1.bank_id.value="0";  alert("ICICI Debit card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="DEN"){ document.form1.bank_id.value="0";  alert("Dena Bank Netbanking is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="BF1"){ document.form1.bank_id.value="0";  alert("Bajaj FINSERV No Cost EMI is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="BF2"){ document.form1.bank_id.value="0";  alert("Bajaj FINSERV No Cost EMI is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="AXG"){ document.form1.bank_id.value="0";  alert("Credit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="SP2"){ document.form1.bank_id.value="0";  alert("Credit Card is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ALB"){ document.form1.bank_id.value="0";  alert("Allahabad Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ALC"){ document.form1.bank_id.value="0";  alert("Allahabad Bank Corporate is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="LVC"){ document.form1.bank_id.value="0";  alert("Lakshmi Vilas Bank Corporate is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="FNC"){ document.form1.bank_id.value="0";  alert("Fincare Small Finance Bank Ltd is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="LVD"){ document.form1.bank_id.value="0";  alert("Lakshmi Vilas Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="JNC"){ document.form1.bank_id.value="0";  alert("Jana Cash is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="TMW"){ document.form1.bank_id.value="0";  alert("The Mobile Wallet is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+	if(document.form1.bank_id.value=="ADB"){ document.form1.bank_id.value="0";  alert("Andhra Bank is unavailable at the moment. You can complete this transaction by using a different payment option."); return false; }
+	
+}
+</script>
+</head>
+<body>
+ 
+<div class="pagebar"></div>
+<div class="container top"><div class="logoSection col-md-5"><img src="../../../pgmerc/ausfcard/resources/images/logo.png"></div> <div class="col-md-7 subheader top"><h3>Pay your AU Bank Credit Card bill online.</h3></div></div>
+<div class="pagebar-header"><div class="container log"><h2>Please ensure to enter your active Credit Card Number for instant credit of your Payments.</h2></div></div>
+ 
+<div class="container">
+<form name="form1" id="form1" class="form-horizontal" >
+<input type="hidden" name="formAction" value="null">
+<div class="row appPage1">
+	<h2 class="title" style="display:block !important;"><!--Welcome to AU Small Finance Bank --><div>Dear AU Bank Credit Card/ AU SMARTLoan account holders,  your payment will be credited instantly. In case of any issues with bank settlement or network failure, we request you to wait for 48 to 72 hours to get the credit.  <br><br></div></h2>
+<div class="col-md-8 leftSection">
+
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header makePayment active">
+      <p class="navbar-brand"><a class="navbar-link">Make Payment</a> </p>
+    </div>
+    <!--<div id="navbar-right" class="trackPayment">
+      <p class="navbar-brand"><a class="navbar-link">Track a Payment</a> </p>
+    </div>-->
+  </div>
+</nav>
+
+<!--<div class="checkout-wrap">
+  <ul class="checkout-bar">
+    <li class="visited">Payment Details</li>
+    <li class="active">Select Coupon</li>
+    <li class="">Recieve Confirmation</li>
+  </ul>
+</div>-->
+<div id="slider">
+<div id="makePayment">
+	<h2 class="page-header">
+  Provide your AU Bank Credit Card or AU SMARTLoan payment details
+  </h2>
+
+
+
+
+	<!--<div class="form-group registerQPEmail">
+        <label for="qpemail" class="col-sm-4 control-label">Registered Email Address<span>*</span></label>
+        <div class="col-sm-7"><input type="email" class="form-control" id="qpemail" name="qpemail" placeholder="Enter email" onKeyUp="validateQPUser(this);" autocomplete="off" maxlength="70">
+        </div>
+	</div> -->
+    
+  <div data-role="cardlist" class="form-group noquickPayCard">
+    <label for="CardNum0" class="col-sm-4 control-label">AU Bank Credit Card number or AU SMARTLoan account number <span>*</span></label>
+    <div class="col-sm-7 clearfix">
+        <input type="password" maxlength="19" name="CardNum0" id="CardNum0" class="form-control col-md-3 col-xs-3 col-sm-3" placeholder="Enter Credit Card or SMARTLoan account number" ondrag="return false;" ondrop="return false;">
+      
+    </div>
+  </div>
+
+<input type="hidden" NAME="additional_info1"  value="">
+<input type="hidden" NAME="additional_info25"  value="AUSF">
+<input type="hidden" NAME="CardNum"  value="">
+<input type="hidden" NAME="n"  value="">
+<input type="hidden" NAME="e"  value="">
+
+<script>
+	document.form1.n.value="008FD3858CE4699F2792438DFBE16F872DEDC96C22BD546A87AA2DCB5BC1F31A2D0DFAAB4DA6DC8EA070AF303ACDE3C28960A00903A399C41EFB9B131C41D06C3D331549DF6E7CC7283319759A1897B5E6E1B476DE81CE429A5C0AF88383EC307B1AFE7051A5D9186818AF03FA3CDD2AC25800E2E97E3513888838AE38D99908F9";
+	document.form1.e.value="010001";
+</script>
+ 
+
+  <div class="form-group row cardVerifier">
+      <label for="CardNum1" class="col-sm-4 control-label">Re-enter AU Bank Credit Card number or AU SMARTLoan account number <span>*</span></label>
+      <div class="col-sm-7 clearfix">
+      <input type="tel" maxlength="19" name="CardNum1" id="CardNum1" class="form-control col-md-3 col-xs-3 col-sm-3" placeholder="Enter Credit Card or SMARTLoan account number" ondrag="return false;" ondrop="return false;">
+      </div>
+  </div>
+    
+  <div class="form-group row ipadFix">
+      <label for="additional_info2" class="col-sm-4 control-label">Email address </label>
+      <div class="col-sm-7 input-group">
+      <input type="email" class="form-control" id="additional_info2" name="additional_info2" placeholder="Enter email" autocomplete="off" maxlength="70">
+      <!--<div class="input-group-addon"><label class="small"><input type="checkbox" value="" id="allowQuickPay" name="allowQuickPay"> <a data-toggle="popover" data-trigger="hover" data-placement="top" data-content="We'll remember your card during your next payment so you don't have to enter it again. You can then initiate payment using the same email id." data-original-title="Enable QuickPay" class="navbar-link">Enable QuickPay</a></label></div> -->
+      </div>      
+</div>
+    
+  <div class="form-group row ">
+      <label for="additional_info8" class="col-sm-4 control-label">Mobile Number</label>
+      <div class="col-sm-6 input-group"><div class="input-group-addon">+91</div><input type="tel" class="form-control" id="additional_info8" name="additional_info8" placeholder="Enter mobile" maxlength="10" autocomplete="off"></div>
+  </div>
+    
+  <div class="form-group">
+      <label for="email" class="col-sm-4 control-label">Payment Amount<span>*</span></label>
+      <div class="input-group col-md-4 col-sm-5">
+        <div class="input-group-addon" style="width:50px;">
+          <i class="rupeesymbol" style="font-size:16px"><img style="max-width: 43% !important;" src="../../../pgmerc/ausfcard/resources/images/rupee.png"></i>
+        </div>
+        <input type="tel" class="form-control" id="txn_amount" name="txn_amount" maxlength="10" placeholder="Enter amount" onBlur="checkAmount(this)">
+      </div>
+  </div>
+
+  
+	<div id="buttonSection" class="panel clearfix">
+    <div class="panel-footer">
+      <div class="row">
+        <div class="col-md-4 col-xs-3"><!--<a class="btn btn-default" href="#" role="button">Cancel</a>--></div>
+          <div class="col-md-6 col-xs-12 btun">
+            <input name='hidRequestId' type='hidden' value='PGIBL1000'>
+            <input type="hidden" name="billerid" value='AUSFCARD'>
+            <input name='hidOperation' type='hidden' value='B100'>
+<input type="hidden" name="txtItemCode" value='NA'>
+<input type="hidden" name="bank_id" value='NA'>
+            <input name='paymentid' type='hidden' value=''>
+            <input name='RU' type='hidden'>
+            <button type="button" onClick="validateBDPGPayment()" id="proccedBtn" class="btn btn-primary col-xs-12">Pay Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div id="trackPayment"> 
+
+<div class="row transdetails" >
+<h2 class="page-header">Check your last transaction status <!--<br><small>Please enter your AU Small Finance Bank no. or transaction details and click on 'Verify'.</small>--></h2>
+
+<div class="form-group">
+    <label for="trxnCardNo" class="col-sm-4 control-label">AU Small Finance Bank Credit Card number or AU SMARTLoan account number</label>
+    <div class="col-sm-7"><input type="tel" class="form-control" id="trxnCardNo" name="trxnCardNo" placeholder="Enter AU Small Finance Bank card Number or AU SMARTLoan account number" maxlength="19"></div>
+</div>
+
+<div class="form-group">
+    <label for="trxnDate" class="col-sm-4 control-label" style="padding-top:5px;">Transaction Date<br><span class="text-muted">(DD/MM/YYYY)</span></label>
+    <div class="col-sm-7">
+    <div class="input-group" style="padding:0px;">
+        <input type="tel" class="form-control date-picker" id="trxnDate" name="trxnDate" placeholder="DD/MM/YYYY"  maxlength="10" >
+        <label for="trxnDate" class="input-group-addon btn"><i class="fa fa-calendar"></i></label>
+	</div>
+    </div>
+</div>
+
+
+    <div class="form-group">
+    	<div class="col-sm-4">&nbsp;</div>
+        <div class="col-sm-7">
+        	<div class="btnSection">
+                <input name='msgcode' type="hidden" value="">
+                <button type="button" onClick="verifyTrxnDetails()" id="verifyBtn" class="btn btn-primary">Submit</button>
+            </div>
+        </div>
+    </div>
+    
+
+<div class="small">Disclaimer: You will be able to view the transaction details for the last 30 days. Information on your payment status is made available to you by BillDesk.</div>
+</div>
+
+
+<div class="transReport">
+<nav>
+  <ul class="pager">
+    <li class="previous"><a href="javascript:void(0)" class="newTrxnStatus"><span aria-hidden="true">&larr;</span> Check another transaction status</a></li>
+  </ul>
+</nav>
+<hr>
+
+<h3>Tranaction Status Definitions</h3>
+<dl class="small">
+    <dt>Successful</dt>
+    <dd>Your transaction has been successfully received. AU Small Finance Bank will validate the Credit Card number entered by you and post the credit to your card within 2 working days. Thank you for using AU Small Finance Bank  service.</dd>
+    <br>
+
+    <dt>Failed</dt>
+    <dd>We regret to inform you that your transaction has been declined by your bank. Kindly make your payment once again.</dd>
+    <br>
+    <dt>Pending</dt>
+    <dd>We are currently not able to ascertain the status of your transaction from your Bank. Please note that in case funds are received from your bank, AU Small Finance Bank will credit your card account within two working days after receipt.</dd>
+</dl>
+</div> <!-- .transReport -->
+
+
+</div> <!-- .trackPayment -->
+</div>
+</div>
+
+<div class="col-md-4 rightSection">
+<div class="advtBanner">
+<div class="row advtBlock">
+
+<div class="col-md-12 col-xs-6">
+    <h2 class="text-center">Credit Card bill payment made easy..!!</h2>         
+    <h4 class="text-left">Visit : <a href="http://www.aubank.in" target="_blank">www.aubank.in</a> for exiciting offers/benefits.</h4>
+</div>
+
+<div class="col-md-12 col-xs-6">
+    <!--<center><a class="btn btn-primary" href="#" role="button"></a></center>-->
+</div>
+
+</div>
+<!--<img src="../../../pgmerc/ausfcard/resources/images/cardico.png" alt="" width="100%">-->
+</div>
+</div>
+
+
+
+</div> <!-- .appPage1 -->
+
+<div class="appPage2">
+<h2 class="title"> Welcome to AU Small Finance Bank</h2>
+
+<div class="navbar-holder">
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <a class="navbar-brand"><sub>ending with</sub> <acronym class="cardEnding">5715</acronym> <small>AU Small Finance Bank card Number </small></a>
+      <a class="navbar-brand text-center"><acronym class="cardPayAmt ">1500.00</acronym> <small>Payment amount </small></a>
+    </div>
+    <!--<button type="button" class="btn btn-danger navbar-btn navbar-right col-md-1 col-xs-12">PROCEED</button>-->
+    
+    <div class="navbar-right">
+      <div class="input-group-btn">
+        <button class="btn btn-danger navbar-btn col-xs-11 col-xs-11 " type="button">PROCEED</button>
+        <button id="showCart" aria-expanded="false" data-toggle="" class="btn btn-danger dropdown-toggle" type="button"> <span class="caret"></span> <span class="sr-only">Toggle Dropdown</span> </button>
+        <ul role="menu" class="media-list dropdown-menu dropdown-menu-right couponList"></ul>
+      </div>
+   </div>
+    
+    
+  </div>
+</nav>
+<!--<div class="panel-footer"></div>-->
+</div>
+
+
+<div class="col-md-8 leftSection">
+<h2 class="page-header">Select Coupons<br><small>We have over -- coupons are available for you. Simply select the coupons you need and we'll mail them to you.</small></h2>
+
+<div class="couponSection"></div>
+</div>
+<div class="col-md-4 rightSection">Right</div>
+
+</div>
+</form>
+
+<div id="footer" class="row">
+<div class="col-md-8 ipdetails">
+<p class="small">Your transaction is processed through a secure 128 bit https internet connection based on secure socket layer technology. For security purposes, Your IP address <strong>157.48.98.119</strong> and access time <strong>Dec 18 21:02:02 IST 2026</strong> have been logged.</p>
+</div>
+
+<div class="col-md-4 poweredby">
+<div class="ftrbd"><strong>Powered by</strong> <img src="../../../pgmerc/pgimages/images/billdesk.png" alt="Powered by BillDesk"/></div>
+<div class="ftrsbm"><!--<img src="../../../pgmerc/ausfcard/resources/images/footersbm.png" alt=" ">--></div>
+</div>
+ 
+</div>
+
+<div id="footer" class="row">
+	<div class="col-sm-7 fmenus">
+		<ul>
+			<li>&copy; Copyright AU Small Finance Bank Limited</li>
+			<li><a href="https://www.aubank.in/disclaimer1" target="_blank">Disclaimer</a></li>
+			<li><a href="https://www.aubank.in/privacy-policy" target="_blank">Privacy Policy</a></li>
+		</ul>
+	</div>
+	
+	
+	
+</div>
+
+
+</div>
+
+
+
+<!-- scripts --> 
+<script src="../../../pgmerc/ausfcard/resources/scripts/lib/jquery-1.9.1.min.js"></script>
+<script src="../../../pgmerc/ausfcard/resources/scripts/lib/bootstrap.min.js"></script>
+<script src="../../../pgmerc/ausfcard/resources/scripts/ausfcard.js?ver=1.0.0.3"></script>
+
+    
+<script language="JavaScript" type="text/javascript" src="../../../pgmerc/ausfcard/resources/scripts/lib/jsbn.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../../pgmerc/ausfcard/resources/scripts/lib/prng4.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../../pgmerc/ausfcard/resources/scripts/lib/rng.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../../pgmerc/ausfcard/resources/scripts/lib/rsa.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../../pgmerc/ausfcard/resources/scripts/lib/base64.js"></script>
+<script language="JavaScript" type="text/javascript" src="../../../pgmerc/ausfcard/resources/scripts/lib/datepicker.js"></script>
+
+ 
+<script>
+$('.navbar-link').popover();
+$(function () { $.fn.validatePayment = function () { if(document.form1.formAction.value=='trackPayment') { getTrxnHistory() } }(); });
+
+
+$('.navbar-link').popover();
+$('#proccedBtn').on('click', function() { 
+	//$('.appPage1').slideUp(700);
+	//$('.appPage2').show().slideDown(900);
+})
+
+$('#proccedBtn').on('click', function() { 
+	//$('.appPage1').slideUp(700);
+	//$('.appPage2').show().slideDown(900);
+})
+
+
+  var date = new Date(); date.setDate(date.getDate()-30);
+  $(".date-picker").datepicker({ startDate: date, format: 'dd/mm/yyyy', autoclose: true,  orientation: "auto",});
+  
+  $(document).ready(function(){
+    $("#CardNum0,#CardNum1").on('cut copy paste',function(e){e.preventDefault();});
+    $("#CardNum0").on('click',function(){$(this).attr('type','password');});
+  });
+
+</script>
+</body>
+
+
+</html>

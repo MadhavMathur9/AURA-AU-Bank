@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC SAMPLE DATA – not real AU Small Finance Bank information -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>__DEMO_HOST__/sitemap.xml</loc><lastmod>2026-12-01</lastmod></sitemap>
+  <sitemap><loc>__DEMO_HOST__/sitemap-hi.xml</loc><lastmod>2026-12-01</lastmod></sitemap>
+</sitemapindex>

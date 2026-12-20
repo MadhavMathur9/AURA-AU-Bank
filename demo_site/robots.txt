@@ -1,0 +1,7 @@
+# SYNTHETIC SAMPLE DATA – not real AU Small Finance Bank information
+User-agent: *
+Disallow: /internal/
+Allow: /
+
+Sitemap: __DEMO_HOST__/sitemap-index.xml
+Sitemap: __DEMO_HOST__/sitemap-hi.xml

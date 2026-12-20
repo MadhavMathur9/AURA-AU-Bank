@@ -1,0 +1,37 @@
+{
+  "name": "@aubank/discovery-assistant",
+  "version": "0.1.0",
+  "description": "AU-Guide embeddable discovery assistant (<au-ai-assistant> Web Component)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "files": [
+    "dist"
+  ],
+  "module": "./dist/npm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/npm/index.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/npm/index.js",
+    "./src/index.ts"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build --mode drawer && vite build --mode loader && vite build --mode npm && tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AURA widget demo (dev only)</title>
+    <script type="module" src="/src/index.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>AURA widget demo</h1>
+      <p>Search bar mode:</p>
+      <au-ai-assistant api-base="http://127.0.0.1:8000" mode="bar" lang="auto"></au-ai-assistant>
+      <p>A floating launcher is also mounted in the bottom-right corner.</p>
+      <au-ai-assistant api-base="http://127.0.0.1:8000" mode="launcher" lang="en"></au-ai-assistant>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+# AU-Guide model/prompt/chunker eval gate (Section 6).
+#
+# NOTE: this workflow has NOT been executed - GitHub Actions and container services are
+# not available in the development environment where it was written. It mirrors the
+# local procedure that was run by hand (migrate -> seed_demo -> uvicorn -> run_eval).
+#
+# Provider & gate expectations:
+# - Default PR runs use `LLM_PROVIDER=local` (deterministic offline engine, no cloud secrets).
+# - Section 6 targets in `eval/thresholds.json` (>=92% correctness, <=4% parity delta,
+#   >=95% refusal F1, <2% hallucination, <2800ms p95, <800ms TTFT p95) are calibrated for
+#   real LLM + multilingual embedding providers (`bedrock`/`openai` via repository secrets/OIDC).
+# - In `local` mode, `--gate` intentionally blocks if the offline engine misses Section 6
+#   targets or regresses vs `eval/baseline.json`; use `workflow_dispatch` with
+#   `gate_mode: report-only` for non-blocking local diagnostics, or `provider_mode: cloud`
+#   once cloud credentials/secrets are configured.
+name: eval-gate
+
+on:
+  pull_request:
+    paths:
+      - "backend/app/engine/**"           # router, retriever, pipeline, llm_gateway, verifier
+      - "backend/app/security/**"         # guardrails, pii_scrubber, auth
+      - "backend/app/config.py"           # model ids, prompt_version
+      - "common/**"                       # au_common embeddings & tokenizers
+      - "crawler/**"                      # chunker, parsers, discover, indexer
+      - "eval/**"
+      - ".github/workflows/eval-gate.yml"
+  workflow_dispatch:
+    inputs:
+      provider_mode:
+        description: "Engine provider mode ('local' offline or 'cloud' via repo secrets)"
+        required: true
+        default: "local"
+        type: choice
+        options: ["local", "cloud"]
+      gate_mode:
+        description: "Gate behavior ('strict' fails on target/regression miss; 'report-only' uploads report)"
+        required: true
+        default: "strict"
+        type: choice
+        options: ["strict", "report-only"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: au_admin
+          POSTGRES_PASSWORD: au_admin_dev
+          POSTGRES_DB: au_guide
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U au_admin -d au_guide"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      valkey:
+        image: valkey/valkey:8
+        ports: ["6380:6379"]
+    env:
+      DATABASE_URL_ADMIN: postgresql://au_admin:au_admin_dev@localhost:5433/au_guide
+      DATABASE_URL_RO: postgresql://au_query_ro:query_dev@localhost:5433/au_guide
+      DATABASE_URL_RW: postgresql://au_crawler_rw:crawler_dev@localhost:5433/au_guide
+      EVAL_DATABASE_URL: postgresql://au_admin:au_admin_dev@localhost:5433/au_guide
+      VALKEY_URL: redis://localhost:6380/0
+      PYTHONPATH: "${{ github.workspace }}:${{ github.workspace }}/common:${{ github.workspace }}/backend"
+      # Offline/deterministic providers by default; switch to bedrock/openai (OIDC secrets) for cloud evals.
+      LLM_PROVIDER: ${{ inputs.provider_mode == 'cloud' && 'bedrock' || 'local' }}
+      LLM_FALLBACK_PROVIDER: ${{ inputs.provider_mode == 'cloud' && 'openai' || 'local' }}
+      EMBED_PROVIDER: ${{ inputs.provider_mode == 'cloud' && 'bedrock' || 'local' }}
+      RERANK_PROVIDER: ${{ inputs.provider_mode == 'cloud' && 'bedrock' || 'local' }}
+      GUARDRAILS_PROVIDER: ${{ inputs.provider_mode == 'cloud' && 'bedrock' || 'local' }}
+      # The eval client hits the API from one IP; lift the per-IP/session limits for the run.
+      RATE_LIMIT_PER_MIN_IP: "100000"
+      RATE_LIMIT_PER_MIN_SESSION: "100000"
+      # Keep crawler/reindex canonicalisation on the local demo host (never contact au.bank.in).
+      CRAWL_SEED_URL: http://127.0.0.1:8765/
+      CRAWL_ALLOWED_HOSTS: 127.0.0.1:8765
+      CANONICAL_HOST: 127.0.0.1:8765
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "./backend[dev]" beautifulsoup4 lxml pypdf
+
+      - name: Migrate database
+        run: python scripts/migrate.py
+
+      - name: Seed demo corpus (crawl demo_site into an active index)
+        run: python scripts/seed_demo.py
+
+      - name: Start backend
+        run: |
+          nohup python -m uvicorn app.main:app --app-dir backend --port 8010 > backend.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:8010/healthz >/dev/null 2>&1 && break
+            sleep 2
+          done
+          curl -fsS http://localhost:8010/healthz
+
+      - name: Eval unit tests
+        run: python -m pytest eval/tests -q
+
+      - name: Run eval gate
+        run: |
+          GATE_FLAG="--gate"
+          if [ "${{ inputs.gate_mode }}" = "report-only" ]; then
+            GATE_FLAG=""
+          fi
+          python eval/run_eval.py --base-url http://localhost:8010 --concurrency 4 \
+            $GATE_FLAG --baseline eval/baseline.json --out eval/results/ci.json
+
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            eval/results/
+            backend.log
+          if-no-files-found: warn

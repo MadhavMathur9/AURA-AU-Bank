@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC SAMPLE DATA – not real AU Small Finance Bank information -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>__DEMO_HOST__/</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/savings-account/?utm_source=sitemap&amp;utm_medium=xml</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/savings-account/au-royale/</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/savings-account/au-classic/</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/fixed-deposit/</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/fixed-deposit/fd-offers/#rates</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/credit-cards/</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/loans/home-loan/</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/loans/personal-loan/</loc></url>
+  <url><loc>__DEMO_HOST__/personal-banking/payments/neft-rtgs-imps-charges/</loc></url>
+  <url><loc>__DEMO_HOST__/contact-us/</loc></url>
+  <url><loc>__DEMO_HOST__/login/</loc></url>
+  <url><loc>__DEMO_HOST__/internal/rates-draft/</loc></url>
+</urlset>
